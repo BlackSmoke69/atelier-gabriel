@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Atelier Gabriel">
+<meta name="theme-color" content="#FFB300">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="icon" type="image/png" href="icones/icone-192.png">
+<link rel="manifest" href="manifest.json">
+<title>L'Atelier de Gabriel le Professionnel</title>
+<link rel="stylesheet" href="css/style.css?v=1.6">
+</head>
+<body>
+
+<!-- ACCUEIL -->
+<section id="ecran-accueil" class="ecran defile">
+  <div class="accueil">
+    <div class="accueil-haut">
+      <div id="avatar" class="avatar"></div>
+      <div class="titres">
+        <div class="t1">L'Atelier de</div>
+        <div class="t2">Gabriel le Professionnel</div>
+        <div class="compteurs"><span>⭐ <b id="nb-etoiles">0</b></span><span>🧱 <b id="nb-creations">0</b></span></div>
+      </div>
+    </div>
+    <div class="gros-boutons">
+      <button class="gros-bouton orange" data-aller="atelier"><span class="gb-emo">🔨</span><span>ATELIER</span></button>
+      <button class="gros-bouton bleu" data-aller="ville"><span class="gb-emo">🏙️</span><span>MA VILLE</span></button>
+      <button class="gros-bouton turquoise" data-aller="port"><span class="gb-emo">⛵</span><span>LE PORT</span></button>
+      <button class="gros-bouton rouge" data-aller="garage"><span class="gb-emo">🏎️</span><span>GARAGE</span></button>
+      <button class="gros-bouton indigo" data-aller="labo"><span class="gb-emo">🤖</span><span>LABO</span></button>
+      <button class="gros-bouton rose" data-aller="pate"><span class="gb-emo">🟠</span><span>PÂTE</span></button>
+      <button class="gros-bouton cosmos" data-aller="espace"><span class="gb-emo">🚀</span><span>ESPACE</span></button>
+      <button class="gros-bouton violet" data-aller="musee"><span class="gb-emo">🖼️</span><span>MUSÉE</span></button>
+    </div>
+    <div class="section-titre">MES DIPLÔMES</div>
+    <div id="liste-diplomes" class="liste-diplomes"></div>
+    <div class="section-titre">MES MONDES</div>
+    <div id="liste-mondes" class="liste-mondes"></div>
+    <button id="btn-parents" class="btn-parents">Parents (appui long)</button>
+  </div>
+</section>
+
+<!-- ATELIER -->
+<section id="ecran-atelier" class="ecran">
+  <header class="barre">
+    <button class="rond" data-aller="accueil" aria-label="Accueil">🏠</button>
+    <button class="rond" id="btn-annuler" aria-label="Annuler">↩️</button>
+    <button class="rond" id="btn-nouveau" aria-label="Tout ranger">🗑️</button>
+    <div class="titre" id="titre-atelier">ATELIER</div>
+    <button class="rond" id="btn-sortie-atelier" data-aller="ville" aria-label="Ville">🏙️</button>
+    <button id="btn-fini" class="btn-fini">✅ C'EST FINI !</button>
+  </header>
+  <div class="corps">
+    <div id="bac" class="bac">
+      <div id="onglets" class="onglets"></div>
+      <div id="pieces-bac" class="pieces-bac"></div>
+    </div>
+    <div class="zone">
+      <canvas id="cv-atelier"></canvas>
+      <div id="carte-commande" class="carte-commande cache"></div>
+    </div>
+    <div class="outils">
+      <button class="outil actif" data-outil="main"><span class="emo">✋</span><span class="mot">BOUGER</span></button>
+      <button class="outil" data-outil="peinture"><span class="emo">🖌️</span><span class="mot">PEINDRE</span></button>
+      <button class="outil" data-outil="crayon"><span class="emo">✏️</span><span class="mot">DESSIN</span></button>
+      <button class="outil" data-outil="fil"><span class="emo">🔌</span><span class="mot">FIL</span></button>
+      <button class="outil" data-outil="gomme"><span class="emo">🧽</span><span class="mot">GOMME</span></button>
+      <div id="palette" class="palette"></div>
+    </div>
+  </div>
+</section>
+
+<!-- VILLE -->
+<section id="ecran-ville" class="ecran">
+  <header class="barre bleue">
+    <button class="rond" data-aller="accueil" aria-label="Accueil">🏠</button>
+    <div class="titre">MA VILLE</div>
+    <button class="rond" id="btn-nuit" aria-label="Jour ou nuit">🌙</button>
+    <button class="rond" data-aller="musee" aria-label="Musée">🖼️</button>
+    <button class="rond" data-aller="atelier" aria-label="Atelier">🔨</button>
+  </header>
+  <div class="zone"><canvas id="cv-ville"></canvas></div>
+</section>
+
+<!-- LE PORT -->
+<section id="ecran-port" class="ecran">
+  <header class="barre marine">
+    <button class="rond" data-aller="accueil" aria-label="Accueil">🏠</button>
+    <div class="titre">LE PORT</div>
+    <button class="rond" id="btn-vent" aria-label="Vent">💨</button>
+    <button class="rond" id="btn-nuit-port" aria-label="Jour ou nuit">🌙</button>
+    <button class="rond" data-aller="ville" aria-label="Ville">🏙️</button>
+    <button class="rond" data-aller="naval" aria-label="Chantier naval">⚓</button>
+  </header>
+  <div class="zone"><canvas id="cv-port"></canvas></div>
+</section>
+
+<!-- LE GARAGE -->
+<section id="ecran-garage" class="ecran">
+  <header class="barre rouge">
+    <button class="rond" data-aller="accueil" aria-label="Accueil">🏠</button>
+    <div class="titre">LE GARAGE</div>
+    <button class="btn-fini" id="btn-course">🏁 COURSE !</button>
+    <button class="rond" data-aller="ville" aria-label="Ville">🏙️</button>
+    <button class="rond" data-aller="mecano" aria-label="Atelier du garage">🔧</button>
+  </header>
+  <div class="zone"><canvas id="cv-garage"></canvas></div>
+</section>
+
+<!-- LE LABO -->
+<section id="ecran-labo" class="ecran">
+  <header class="barre indigo">
+    <button class="rond" data-aller="accueil" aria-label="Accueil">🏠</button>
+    <div class="titre">LE LABO</div>
+    <button class="rond" data-aller="robots" aria-label="Construire un robot">🔧</button>
+  </header>
+  <div class="zone"><canvas id="cv-labo"></canvas></div>
+</section>
+<section id="ecran-pate" class="ecran">
+  <header class="barre rose">
+    <button class="rond" data-aller="accueil" aria-label="Accueil">🏠</button>
+    <button class="rond" id="pate-etagere" aria-label="Étagère">🗄️</button>
+    <div class="titre">LA PÂTE À MODELER</div>
+    <button class="btn-fini" id="pate-vit">✨ ÇA VIT !</button>
+  </header>
+  <div class="zone"><canvas id="cv-pate"></canvas></div>
+</section>
+<section id="ecran-espace" class="ecran">
+  <header class="barre cosmos">
+    <button class="rond" data-aller="accueil" aria-label="Accueil">🏠</button>
+    <div class="titre">L'ESPACE</div>
+    <button class="rond" data-aller="fusees" aria-label="Construire une fusée">🔧</button>
+  </header>
+  <div class="zone"><canvas id="cv-espace"></canvas></div>
+</section>
+
+<!-- MUSÉE -->
+<section id="ecran-musee" class="ecran">
+  <header class="barre violette">
+    <button class="rond" data-aller="accueil" aria-label="Accueil">🏠</button>
+    <div class="titre">MON MUSÉE</div>
+    <button class="rond" data-aller="ville" aria-label="Ville">🏙️</button>
+    <button class="rond" data-aller="atelier" aria-label="Atelier">🔨</button>
+  </header>
+  <div id="grille-musee" class="grille-musee defile"></div>
+</section>
+
+<div id="overlay" class="overlay cache"><div id="boite" class="boite defile"></div></div>
+
+<script src="js/donnees.js?v=1.6"></script>
+<script src="js/moteur.js?v=1.6"></script>
+<script src="js/atelier.js?v=1.6"></script>
+<script src="js/ville.js?v=1.6"></script>
+<script src="js/port.js?v=1.6"></script>
+<script src="js/garage.js?v=1.6"></script>
+<script src="js/labo.js?v=1.6"></script>
+<script src="js/pate.js?v=1.6"></script>
+<script src="js/espace.js?v=1.6"></script>
+<script src="js/musee.js?v=1.6"></script>
+<script src="js/app.js?v=1.6"></script>
+</body>
+</html>
